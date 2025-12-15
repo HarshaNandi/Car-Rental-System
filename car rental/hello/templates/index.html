@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Drive Car Rental</title>
+<style>
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #000;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: #e100ffff; 
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+header nav a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  background: #f8f8f8;
+}
+
+.hero h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #333;
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.search-box input,
+.search-box select,
+.search-box button {
+  padding: 10px;
+  font-size: 16px;
+}
+
+.search-box button {
+  background: #ff007f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #e60073;
+}
+
+/* Cars Section */
+.cars-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+.car-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.car-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.car-card h3 {
+  margin: 10px 0;
+}
+
+.car-card p {
+  font-size: 14px;
+  color: #444;
+}
+
+.car-card button {
+  background: #ff007f;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.car-card button:hover {
+  background: #e60073;
+}
+
+/* Booking Form */
+.book-form-container {
+  text-align: center;
+  padding: 40px;
+  background: #f8f8f8;
+  border-radius: 20px;
+  margin-top: 20px;
+
+}
+
+.book-form-container h2 {
+  margin-bottom: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #ddd;
+  border-radius: 10px;
+  
+}
+
+.book-form-container input,
+.book-form-container button {
+  width: 250px;
+  padding: 10px;
+  margin: 10px;
+  font-size: 16px;
+}
+
+.book-form-container button {
+  background: #ff007f;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.book-form-container button:hover {
+  background: #e60073;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #333;
+  color: #fff;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>DriveNow</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="{% url 'car' %}">Cars</a>
+    <a href="{% url 'book' %}">Book Now</a>
+    
+    <a href="{% url 'contact' %}">Contact</a>
+    
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="" 
+  <h5<b>Drive Your Dream, Rent With Confidence.</b></h5>
+  <p>Book your car in just a few clicks. Affordable and convenient self-drive options.</p>
+</section>
+
+<section class="search-box">
+  <input type="text" placeholder="Enter Pickup Location">
+  <input type="date">
+  <input type="date">
+  <select>
+    <option>Select Car Type</option>
+    <option>SUV</option>
+    <option>Sedan</option>
+    <option>Hatchback</option>
+  </select>
+  <button>Search</button>
+</section>
+
+<section class="cars-section">
+  <div class="car-card">
+    <img src="https://images.hindustantimes.com/auto/img/2024/05/10/1600x900/Maruti_Suzuki_Swift_1715253632777_1715312207595.jpeg" alt="Maruti Swift">
+    <h3>Maruti Swift</h3>
+    <p>₹1,200/day | Petrol | 5 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://cdni.autocarindia.com/ExtraImages/20230220030433_Verna.jpg" alt="Hyundai Verna">
+    <h3>Hyundai Verna</h3>
+    <p>₹1,800/day | Diesel | 5 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://cdn.motor1.com/images/mgl/mMxJer/s1/hyundai-creta-reestilizado.jpg" alt="Hyundai Creta">
+    <h3>Hyundai Creta</h3>
+    <p>₹2,500/day | Petrol | 5 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://cdni.autocarindia.com/ExtraImages/20221130091344_Innova.jpg" alt="Toyota Innova Crysta">
+    <h3>Toyota Innova Crysta</h3>
+    <p>₹2,900/day | Diesel | 7 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://i.ytimg.com/vi/HGvh-OCMkrw/maxresdefault.jpg" alt="Maruti Baleno">
+    <h3>Maruti Baleno</h3>
+    <p>₹1,600/day | Petrol | 5 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://images.carexpert.com.au/crop/1200/630/cms/v1/media/2024-mahindra-xuv-700-primary-image-cutout.png" alt="Mahindra XUV700">
+    <h3>Mahindra XUV700</h3>
+    <p>₹3,200/day | Diesel | 7 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://motoroctane.com/wp-content/uploads/2023/09/Untitled-design-9.jpg" alt="Toyota Fortuner">
+    <h3>Toyota Fortuner</h3>
+    <p>₹4,800/day | Diesel | 7 Seater</p>
+    <button>Book Now</button>
+  </div>
+
+  <div class="car-card">
+    <img src="https://www.financialexpress.com/wp-content/uploads/2022/09/mahindra-thar-updated-with-new-logo-colours-controls.jpg?resize=300" alt="Mahindra Thar">
+    <h3>Mahindra Thar</h3>
+    <p>₹3,000/day | Diesel | 4 Seater</p>
+    <button>Book Now</button>
+  </div>
+  
+  <div class="car-card">
+    <img src="https://static0.carbuzzimages.com/wordpress/wp-content/uploads/2024/10/ferrari-f80-1.jpg" alt="Ferrari">
+    <h3>Ferrari</h3>
+    <p>₹8,000/day | Diesel | 4 Seater</p>
+    <button>Book Now</button>
+  </div>
+  
+  <div class="car-card">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.DAKSDVu1VDXOv4bnRAIr3QHaEK?pid=Api&P=0&h=180" alt="Lamborghini">
+    <h3>Lamborghini</h3>
+    <p>₹10,000/day | Diesel | 4 Seater</p>
+    <button>Book Now</button>
+  </div>
+</section>
+
+
+<section>
+  <div class="book-form-container">
+  <h2>Book Your Car Now</h2>
+  <input type="text" placeholder="Full Name"><br>
+  <input type="email" placeholder="Email"><br>
+  <input type="tel" placeholder="Phone Number"><br>
+  <input type="text" placeholder="Pickup Location"><br>
+  <button>Confirm Booking</button>
+  </div>
+</section>
+
+<footer>
+  <p>&copy;<b> 2025 We rent cars, not vibes.</b> </p>
+</footer>
+
+</body>
+</html>

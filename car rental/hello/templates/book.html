@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Book Now | Drive Now</title>
+
+  <!-- CSRF token for JS -->
+  <meta name="csrf-token" content="{{ csrf_token }}">
+
+  <!-- ===== CSS ===== -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f9fafb;
+      color: #1f2937;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+  background: #e100ffff; 
+      background: linear-gradient(135deg, #, #ff4da6);
+      color: #fff;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .nav-links a.active {
+      background: #fff;
+      color: #ff007f;
+      font-weight: 600;
+    }
+
+    /* ===== BOOKING CARD ===== */
+    .booking {
+      max-width: 900px;
+      margin: 3rem auto;
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .booking h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    /* ===== FORM ===== */
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: #6b7280;
+    }
+
+    .input-group input,
+    .input-group select {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #ff007f;
+    }
+
+    .full {
+      grid-column: span 2;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn {
+      background: #ff007f;
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    #status {
+      margin-top: 1rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: span 1;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav class="navbar">
+    <div class="logo">Drive Now</div>
+
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/car/">Car</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/book/" class="active">Book Now</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ===== BOOK NOW ===== -->
+<section class="booking">
+  <h1>Book Your Car</h1>
+
+  <form id="bookingForm"
+        method="POST"
+        action="{% url 'book' %}"
+        class="booking-form">
+
+    {% csrf_token %}
+
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" name="name" required>
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" name="email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Phone Number</label>
+      <input type="text" name="phone" required>
+    </div>
+
+    <div class="input-group">
+      <label>Select Car</label>
+      <select name="car" required>
+        <option value="">Choose a car</option>
+        <option>Tesla</option>
+        <option>Toyota</option>
+        <option>Honda</option>
+        <option>Mahindra</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>Pick-up Date</label>
+      <input type="date" name="pickup_date" required>
+    </div>
+
+    <div class="input-group">
+      <label>Return Date</label>
+      <input type="date" name="return_date" required>
+    </div>
+
+    <div class="input-group full">
+      <label>Pick-up Location</label>
+      <input type="text" name="location" required>
+    </div>
+
+    <div class="input-group full">
+      <button type="submit" class="btn">
+        Confirm Booking
+      </button>
+    </div>
+  </form>
+
+  <p id="status"></p>
+</section>
+
+<!-- ===== JS ===== -->
+<script>
+  const form = document.getElementById("bookingForm");
+  const status = document.getElementById("status");
+
+  function getCSRFToken() {
+    return document.querySelector('meta[name="csrf-token"]').content;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.innerText = "Processing booking...";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": getCSRFToken(),
+        },
+        body: new FormData(form),
+      });
+
+      const data = await response.json();
+      status.innerText = data.message;
+      status.style.color = "green";
+      form.reset();
+
+    } catch (error) {
+      status.innerText = "Booking failed. Please try again.";
+      status.style.color = "red";
+      console.error(error);
+    }
+  });
+</script>
+
+</body>
+</html>
